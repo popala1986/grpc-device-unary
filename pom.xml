@@ -21,6 +21,7 @@
 
     <modules>
         <module>device-proto</module>
+        <module>device-server</module>
     </modules>
 
     <properties>
