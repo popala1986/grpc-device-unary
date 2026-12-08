@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package device.v1;
+
+option java_multiple_files = true;
+option java_package = "pl.popala.grpc.device.proto";
+option java_outer_classname = "DeviceProto";
+
+// Device management API - every method is a Unary RPC:
+// the client sends exactly one request and receives exactly one response.
+service DeviceService {
+  rpc AddDevice (AddDeviceRequest) returns (Device);
+  rpc GetDevice (GetDeviceRequest) returns (Device);
+  rpc ListDevices (ListDevicesRequest) returns (ListDevicesResponse);
+  rpc UpdateDeviceStatus (UpdateDeviceStatusRequest) returns (Device);
+  rpc DeleteDevice (DeleteDeviceRequest) returns (DeleteDeviceResponse);
+}
+
+enum DeviceType {
+  DEVICE_TYPE_UNSPECIFIED = 0;
+  DEVICE_TYPE_SENSOR = 1;
+  DEVICE_TYPE_CAMERA = 2;
+  DEVICE_TYPE_THERMOSTAT = 3;
+  DEVICE_TYPE_SMART_PLUG = 4;
+}
+
+enum DeviceStatus {
+  DEVICE_STATUS_UNSPECIFIED = 0;
+  DEVICE_STATUS_ONLINE = 1;
+  DEVICE_STATUS_OFFLINE = 2;
+  DEVICE_STATUS_MAINTENANCE = 3;
+}
+
+message Device {
+  string id = 1;
+  string name = 2;
+  DeviceType type = 3;
+  DeviceStatus status = 4;
+  string location = 5;
+}
+
+message AddDeviceRequest {
+  string name = 1;
+  DeviceType type = 2;
+  string location = 3;
+}
+
+message GetDeviceRequest {
+  string id = 1;
+}
+
+message ListDevicesRequest {
+  // Optional filter - DEVICE_TYPE_UNSPECIFIED returns all devices.
+  DeviceType type = 1;
+}
+
+message ListDevicesResponse {
+  repeated Device devices = 1;
+  int32 total_count = 2;
+}
+
+message UpdateDeviceStatusRequest {
+  string id = 1;
+  DeviceStatus status = 2;
+}
+
+message DeleteDeviceRequest {
+  string id = 1;
+}
+
+message DeleteDeviceResponse {
+  string id = 1;
+  bool deleted = 2;
+}
